@@ -24,6 +24,7 @@ import com.google.android.material.chip.ChipGroup;
 import java.util.ArrayList;
 import java.util.List;
 
+
 public class CareLogAdapter extends RecyclerView.Adapter<CareLogAdapter.ViewHolder> {
 
     public interface Listener {
