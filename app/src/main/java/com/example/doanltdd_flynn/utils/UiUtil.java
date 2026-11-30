@@ -15,29 +15,30 @@ import com.example.doanltdd_flynn.model.CareType;
 import java.time.LocalDate;
 import java.util.function.Consumer;
 
+
 public final class UiUtil {
 
     private UiUtil() {
     }
 
-   
+
     public static void applyEdgeToEdge(ComponentActivity activity, View root) {
 
         EdgeToEdge.enable(activity);
 
         ViewCompat.setOnApplyWindowInsetsListener(root, (v, insets) -> {
 
-            // Khoảng trống của thanh trạng thái và thanh điều hướng.
+           
             Insets systemBars = insets.getInsets(
                     WindowInsetsCompat.Type.systemBars()
             );
 
-            // Khoảng trống của bàn phím ảo.
+          
             Insets ime = insets.getInsets(
                     WindowInsetsCompat.Type.ime()
             );
 
-            // Khi bàn phím mở, dùng khoảng trống lớn hơn để tránh bị che nội dung.
+           
             int bottomInset = Math.max(systemBars.bottom, ime.bottom);
 
             v.setPadding(
@@ -50,9 +51,10 @@ public final class UiUtil {
             return insets;
         });
 
-        // Yêu cầu hệ thống cập nhật lại vùng hiển thị khi bàn phím mở/đóng.
+     
         ViewCompat.requestApplyInsets(root);
     }
+
 
     public static void pickDate(
             Context context,
@@ -77,7 +79,7 @@ public final class UiUtil {
         dialog.show();
     }
 
-   
+
     public static String careTypeLabel(CareType type) {
 
         if (type == null) {
