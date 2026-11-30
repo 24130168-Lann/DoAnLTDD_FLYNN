@@ -22,18 +22,16 @@ public final class ChuoiUtil {
     private ChuoiUtil() {
     }
 
-    
+
 
     public static LocalDate todayDate() {
         return LocalDate.now(ZONE);
     }
 
-    /** Hôm nay dạng yyyy-MM-dd. */
     public static String today() {
         return todayDate().toString();
     }
 
-    /** yyyy-MM-dd -> LocalDate; rỗng hoặc sai định dạng trả về null. */
     public static LocalDate toDate(String s) {
         if (s == null || s.trim().isEmpty()) return null;
         try {
@@ -43,12 +41,10 @@ public final class ChuoiUtil {
         }
     }
 
-    /** LocalDate -> yyyy-MM-dd (dạng lưu Firestore). */
     public static String toKey(LocalDate d) {
         return d.toString();
     }
 
-    /** yyyy-MM-dd -> dd/MM/yyyy (dạng hiển thị trên màn hình). */
     public static String display(String key) {
         LocalDate d = toDate(key);
         return d == null ? "" : d.format(DISPLAY);
@@ -66,7 +62,7 @@ public final class ChuoiUtil {
         return set;
     }
 
-    
+
     public static int calculateCurrentStreak(List<String> careDays) {
         return calculateCurrentStreak(careDays, todayDate());
     }
@@ -106,12 +102,10 @@ public final class ChuoiUtil {
         return best;
     }
 
-    /** Tổng số ngày đã chăm (không tính trùng). */
     public static int countCareDays(List<String> careDays) {
         return toDateSet(careDays).size();
     }
 
-    /** Trạng thái chuỗi hiển thị: Đã chăm hôm nay / Chờ chăm hôm nay / Chưa có chuỗi. */
     public static StreakState getStreakState(List<String> careDays) {
         return getStreakState(careDays, todayDate());
     }
@@ -123,7 +117,7 @@ public final class ChuoiUtil {
         return StreakState.NONE;
     }
 
-   
+
     public static int calculateCompanionDays(String plantingDate, String endDate) {
         LocalDate start = toDate(plantingDate);
         LocalDate end = toDate(endDate);
@@ -136,7 +130,6 @@ public final class ChuoiUtil {
         return calculateCompanionDays(plantingDate, today());
     }
 
-  
 
     public static StreakSummary summarize(List<MyPlant> plants, int maxStreakRecord) {
         return summarize(plants, maxStreakRecord, todayDate());
@@ -156,7 +149,6 @@ public final class ChuoiUtil {
         return new StreakSummary(highest, holding, total, maxStreakRecord);
     }
 
-  
     public static List<MyPlant> sortForDisplay(List<MyPlant> plants) {
         return sortForDisplay(plants, todayDate());
     }
