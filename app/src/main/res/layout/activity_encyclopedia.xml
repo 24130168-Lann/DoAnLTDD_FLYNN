@@ -3,7 +3,7 @@
     android:id="@+id/rootEncyclopedia"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F5F0E6"
+    android:background="@color/flynn_cream"
     android:orientation="vertical"
     android:paddingHorizontal="16dp"
     android:paddingTop="14dp">

@@ -3,7 +3,7 @@
     android:id="@+id/scrollCharacteristics"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F5F0E6"
+    android:background="@color/flynn_cream"
     android:clipToPadding="false"
     android:fillViewport="true"
     android:paddingBottom="32dp">

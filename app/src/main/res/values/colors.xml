@@ -2,4 +2,7 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <color name="flynn_green">#26664B</color>
+    <color name="flynn_green_light">#E8F6E9</color>
+    <color name="flynn_cream">#F8F4EB</color>
 </resources>

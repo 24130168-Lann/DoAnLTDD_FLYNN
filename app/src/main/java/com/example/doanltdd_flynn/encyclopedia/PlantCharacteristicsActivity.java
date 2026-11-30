@@ -18,7 +18,8 @@ import com.example.doanltdd_flynn.R;
 public class PlantCharacteristicsActivity extends AppCompatActivity {
 
     public static final String EXTRA_PLANT_ID = "plant_id";
-
+    public static final String EXTRA_SECTION_INDEX = "section_index";
+    private int sectionIndex = 0;
     private ImageButton btnBackChar;
     private ProgressBar progressChar;
     private TextView tvCharError;
@@ -48,7 +49,7 @@ public class PlantCharacteristicsActivity extends AppCompatActivity {
         plantRepository = new PlantRepository();
         initViews();
         btnBackChar.setOnClickListener(v -> finish());
-
+        sectionIndex = getIntent().getIntExtra(EXTRA_SECTION_INDEX, 0);
         String plantId = getIntent().getStringExtra(EXTRA_PLANT_ID);
         if (plantId == null || plantId.trim().isEmpty()) {
             showError("Không tìm thấy mã cây để hiển thị đặc điểm.");
@@ -105,7 +106,7 @@ public class PlantCharacteristicsActivity extends AppCompatActivity {
     }
 
     private void bindData(@NonNull Plant plant) {
-        int accent = parseColorOrDefault(plant.getMauChuDao());
+        int accent = PlantColors.accent(this, plant.getMauChuDao());
 
         String category = safe(plant.getNhomCay(), "BÁCH KHOA");
         tvCharCategory.setText(category.toUpperCase());
@@ -115,10 +116,29 @@ public class PlantCharacteristicsActivity extends AppCompatActivity {
         tvCharEnglishName.setText(safe(plant.getTenTiengAnh(), ""));
         tvCharScientificName.setText(safe(plant.getTenKhoaHoc(), ""));
 
-        tvCharFeatureTitle.setText(safe(plant.getDacDiemTieuDe(), "Đặc điểm nổi bật"));
+        String title;
+        String content;
+        switch (sectionIndex) {
+            case 1:
+                title = safe(plant.getMuc2TieuDe(), "Mục 2");
+                content = safe(plant.getMuc2NoiDung(), "Đang cập nhật nội dung.");
+                break;
+            case 2:
+                title = safe(plant.getMuc3TieuDe(), "Mục 3");
+                content = safe(plant.getMuc3NoiDung(), "Đang cập nhật nội dung.");
+                break;
+            case 3:
+                title = safe(plant.getMuc4TieuDe(), "Mục 4");
+                content = safe(plant.getMuc4NoiDung(), "Đang cập nhật nội dung.");
+                break;
+            default:
+                title = safe(plant.getDacDiemTieuDe(), "Đặc điểm nổi bật");
+                content = safe(plant.getDacDiemNoiDung(), "Đang cập nhật đặc điểm nổi bật.");
+                break;
+        }
+        tvCharFeatureTitle.setText(title);
         tvCharFeatureTitle.setTextColor(accent);
-        tvCharFeatureContent.setText(safe(plant.getDacDiemNoiDung(), "Đang cập nhật đặc điểm nổi bật."));
-
+        tvCharFeatureContent.setText(content);
         tvCharOrigin.setText("Nguồn gốc: " + safe(plant.getNguonGoc(), "Đang cập nhật"));
         tvCharSeason.setText("Thời điểm đẹp nhất: " + safe(plant.getThoiDiemDep(), "Đang cập nhật"));
         tvCharLight.setText("Ánh sáng: " + safe(plant.getAnhSang(), "Đang cập nhật"));
@@ -151,20 +171,7 @@ public class PlantCharacteristicsActivity extends AppCompatActivity {
         tvCharError.setVisibility(View.VISIBLE);
     }
 
-    private int parseColorOrDefault(@Nullable String hex) {
-        if (hex == null || hex.trim().isEmpty()) {
-            return Color.parseColor("#5B3A52");
-        }
-        try {
-            String value = hex.trim();
-            if (!value.startsWith("#")) {
-                value = "#" + value;
-            }
-            return Color.parseColor(value);
-        } catch (IllegalArgumentException e) {
-            return Color.parseColor("#5B3A52");
-        }
-    }
+
 
     @NonNull
     private String safe(@Nullable String val, @NonNull String fallback) {

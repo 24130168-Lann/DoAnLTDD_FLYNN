@@ -52,7 +52,7 @@ public class PlantAdapter extends RecyclerView.Adapter<PlantAdapter.PlantViewHol
 
         String category = safe(plant.getNhomCay(), "BÁCH KHOA");
         holder.tvCategory.setText(category.toUpperCase());
-        holder.tvCategory.setTextColor(parseColorOrDefault(plant.getMauChuDao()));
+        holder.tvCategory.setTextColor(PlantColors.accent(context, plant.getMauChuDao()));
 
         holder.tvCommonName.setText(safe(plant.getTenTiengViet(), "Chưa có tên"));
         holder.tvScientificName.setText(safe(plant.getTenKhoaHoc(), ""));
@@ -98,20 +98,6 @@ public class PlantAdapter extends RecyclerView.Adapter<PlantAdapter.PlantViewHol
         }
     }
 
-    private int parseColorOrDefault(@Nullable String hex) {
-        if (hex == null || hex.trim().isEmpty()) {
-            return Color.parseColor("#5B3A52");
-        }
-        try {
-            String value = hex.trim();
-            if (!value.startsWith("#")) {
-                value = "#" + value;
-            }
-            return Color.parseColor(value);
-        } catch (IllegalArgumentException e) {
-            return Color.parseColor("#5B3A52");
-        }
-    }
 
     @NonNull
     private String safe(@Nullable String value, @NonNull String fallback) {

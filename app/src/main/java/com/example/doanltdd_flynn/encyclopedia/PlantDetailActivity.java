@@ -25,9 +25,8 @@ public class PlantDetailActivity extends AppCompatActivity {
 
     public static final String EXTRA_PLANT_ID = "plant_id";
 
-    private static final int DEFAULT_ACCENT_COLOR = Color.parseColor("#5B3A52");
-    private static final int INACTIVE_TAB_BG = Color.parseColor("#EAE2D0");
-    private static final int INACTIVE_TAB_TEXT = Color.parseColor("#3A332D");
+
+
     private static final int ACTIVE_TAB_TEXT = Color.WHITE;
 
     private ImageButton btnBack;
@@ -62,14 +61,14 @@ public class PlantDetailActivity extends AppCompatActivity {
     private PlantRepository plantRepository;
     private Plant currentPlant;
     private int activeTabIndex = 0;
-    private int accentColor = DEFAULT_ACCENT_COLOR;
+    private int accentColor;
     private boolean isBookmarked = false;
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_plant_detail);
-
+        accentColor = PlantColors.accent(this, null);
         plantRepository = new PlantRepository();
         initViews();
         setupListeners();
@@ -143,24 +142,28 @@ public class PlantDetailActivity extends AppCompatActivity {
             startActivity(Intent.createChooser(shareIntent, "Chia sẻ thông tin cây"));
         });
 
-        btnTab1.setOnClickListener(v -> {
-            if (activeTabIndex == 0) {
-                openCharacteristicsScreen();
-            } else {
-                selectTab(0);
-            }
-        });
-        btnTab2.setOnClickListener(v -> selectTab(1));
-        btnTab3.setOnClickListener(v -> selectTab(2));
-        btnTab4.setOnClickListener(v -> selectTab(3));
+
+        btnTab1.setOnClickListener(v -> onTabClicked(0));
+        btnTab2.setOnClickListener(v -> onTabClicked(1));
+        btnTab3.setOnClickListener(v -> onTabClicked(2));
+        btnTab4.setOnClickListener(v -> onTabClicked(3));
     }
 
-    private void openCharacteristicsScreen() {
+    private void onTabClicked(int index) {
+        if (activeTabIndex == index) {
+            openSectionScreen(index);   // bấm lần 2: xem chi tiết
+        } else {
+            selectTab(index);           // bấm lần 1: xem thẻ nhỏ
+        }
+    }
+
+    private void openSectionScreen(int sectionIndex) {
         if (currentPlant == null || currentPlant.getId() == null || currentPlant.getId().trim().isEmpty()) {
             return;
         }
         Intent intent = new Intent(this, PlantCharacteristicsActivity.class);
         intent.putExtra(PlantCharacteristicsActivity.EXTRA_PLANT_ID, currentPlant.getId().trim());
+        intent.putExtra(PlantCharacteristicsActivity.EXTRA_SECTION_INDEX, sectionIndex);
         startActivity(intent);
     }
 
@@ -197,7 +200,7 @@ public class PlantDetailActivity extends AppCompatActivity {
     }
 
     private void bindPlantData(@NonNull Plant plant) {
-        accentColor = parseAccentColor(plant.getMauChuDao());
+        accentColor = PlantColors.accent(this, plant.getMauChuDao());
 
         tvCommonName.setText(safeText(plant.getTenTiengViet(), "Chưa có tên"));
         tvCommonName.setTextColor(accentColor);
@@ -240,8 +243,8 @@ public class PlantDetailActivity extends AppCompatActivity {
                 tab.setBackgroundTintList(ColorStateList.valueOf(accentColor));
                 tab.setTextColor(ACTIVE_TAB_TEXT);
             } else {
-                tab.setBackgroundTintList(ColorStateList.valueOf(INACTIVE_TAB_BG));
-                tab.setTextColor(INACTIVE_TAB_TEXT);
+                tab.setBackgroundTintList(ColorStateList.valueOf(PlantColors.soft(accentColor)));
+                tab.setTextColor(accentColor);
             }
         }
 
@@ -306,22 +309,6 @@ public class PlantDetailActivity extends AppCompatActivity {
             targetView.setImageDrawable(null);
         }
     }
-
-    private int parseAccentColor(@Nullable String hex) {
-        if (hex == null || hex.trim().isEmpty()) {
-            return DEFAULT_ACCENT_COLOR;
-        }
-        try {
-            String value = hex.trim();
-            if (!value.startsWith("#")) {
-                value = "#" + value;
-            }
-            return Color.parseColor(value);
-        } catch (IllegalArgumentException ex) {
-            return DEFAULT_ACCENT_COLOR;
-        }
-    }
-
     @NonNull
     private String safeText(@Nullable String value, @NonNull String fallback) {
         if (value == null || value.trim().isEmpty()) {
@@ -329,4 +316,6 @@ public class PlantDetailActivity extends AppCompatActivity {
         }
         return value.trim();
     }
+
+
 }

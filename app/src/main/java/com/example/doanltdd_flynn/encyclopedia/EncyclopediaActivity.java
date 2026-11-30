@@ -26,6 +26,8 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
+//mới thêm
+import androidx.core.content.ContextCompat;
 
 public class EncyclopediaActivity extends AppCompatActivity {
 
@@ -112,9 +114,9 @@ public class EncyclopediaActivity extends AppCompatActivity {
     }
 
     private void updateCategoryChipStyles() {
-        int activeBg = Color.parseColor("#5B3A52");
-        int inactiveBg = Color.parseColor("#EAE2D0");
-        int inactiveText = Color.parseColor("#3A332D");
+        int activeBg = ContextCompat.getColor(this, R.color.flynn_green);
+        int inactiveBg = ContextCompat.getColor(this, R.color.flynn_green_light);
+        int inactiveText = ContextCompat.getColor(this, R.color.flynn_green);
 
         for (int i = 0; i < CATEGORIES.size(); i++) {
             MaterialButton chip = categoryButtons.get(i);
