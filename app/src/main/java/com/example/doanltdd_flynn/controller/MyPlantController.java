@@ -30,7 +30,6 @@ public class MyPlantController {
         plantSuggestionRepository = new PlantSuggestionRepository();
     }
 
-
     public void addMyPlant(MyPlant myPlant,
                            OnSuccessListener<Void> successListener,
                            OnFailureListener failureListener) {
@@ -63,7 +62,7 @@ public class MyPlantController {
         );
     }
 
-    // Lấy danh sách cây của người dùng (cây "chờ chăm" được đưa lên đầu)
+
     public void getMyPlants(String userId,
                             OnSuccessListener<List<MyPlant>> successListener,
                             OnFailureListener failureListener) {
@@ -75,7 +74,7 @@ public class MyPlantController {
         );
     }
 
-   
+
     public void getStreakSummary(String userId,
                                  OnSuccessListener<StreakSummary> successListener,
                                  OnFailureListener failureListener) {
@@ -87,7 +86,6 @@ public class MyPlantController {
                 failureListener);
     }
 
-    // THÊM MỚI: kỷ lục chuỗi của tài khoản
     public void getMaxStreakRecord(String userId,
                                    OnSuccessListener<Integer> successListener,
                                    OnFailureListener failureListener) {
@@ -95,14 +93,13 @@ public class MyPlantController {
         userRepository.getMaxStreakRecord(userId, successListener, failureListener);
     }
 
-    // THÊM MỚI: danh sách đề xuất khi thêm cây (Bách khoa hoặc danh sách mặc định)
     public void getPlantSuggestions(OnSuccessListener<List<PlantSuggestion>> successListener,
                                     OnFailureListener failureListener) {
 
         plantSuggestionRepository.getSuggestions(successListener, failureListener);
     }
 
-    // Lấy chi tiết một cây
+   
     public void getMyPlantDetail(String userId,
                                  String myPlantId,
                                  OnSuccessListener<MyPlant> successListener,
@@ -116,7 +113,7 @@ public class MyPlantController {
         );
     }
 
-    // Cập nhật thông tin cây
+    
     public void updateMyPlant(MyPlant myPlant,
                               OnSuccessListener<Void> successListener,
                               OnFailureListener failureListener) {
@@ -129,7 +126,7 @@ public class MyPlantController {
         );
     }
 
-    // Lấy lịch sử cây đã xóa (mới xóa lên đầu)
+  
     public void getHistory(String userId,
                            OnSuccessListener<List<PlantHistory>> successListener,
                            OnFailureListener failureListener) {
@@ -154,7 +151,7 @@ public class MyPlantController {
                               OnSuccessListener<Void> successListener,
                               OnFailureListener failureListener) {
 
-        //  Tìm cây cần xóa
+        
         myPlantRepository.findById(userId, myPlantId, plant -> {
 
             if (plant == null) {
@@ -163,7 +160,7 @@ public class MyPlantController {
                 return;
             }
 
-            //  Ngày xóa và số ngày đồng hành (tính cả hai đầu - A18)
+          
             String deletedAt = ChuoiUtil.today();
             int companionDays = ChuoiUtil.calculateCompanionDays(
                     plant.getPlantingDate(), deletedAt);
@@ -174,10 +171,10 @@ public class MyPlantController {
                 return;
             }
 
-            //  Chuỗi dài nhất của cây
+           
             int longestStreak = ChuoiUtil.calculateLongestStreak(plant.getCareDays());
 
-            //  Tạo thẻ kỷ niệm
+           
             PlantHistory history = new PlantHistory(
                     null,
                     userId,
@@ -188,7 +185,7 @@ public class MyPlantController {
                     deletedAt
             );
 
-            //  Lưu thẻ + xóa nhật ký + xóa cây trong một batch
+           
             myPlantRepository.deleteWithHistory(
                     userId, myPlantId, history,
                     successListener, failureListener);
