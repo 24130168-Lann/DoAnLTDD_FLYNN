@@ -76,23 +76,23 @@ public class CareController {
         return null;
     }
 
-    // Chuẩn hóa dữ liệu trước khi lưu
+
     private void prepareCareLog(CareLog careLog) {
 
         careLog.setNote(careLog.getNote().trim());
 
         List<CareType> careTypes = careLog.getCareTypes();
 
-        // Đồng bộ trường careType cũ với công việc đầu tiên
+        
         careLog.setCareTypes(careTypes);
 
-        // Đảm bảo danh sách ảnh không bị null
+       
         if (careLog.getImageUrls() == null) {
             careLog.setImageUrls(new ArrayList<>());
         }
     }
 
-    // Thêm nhật ký chăm sóc
+    
     public void addCareLog(
             String userId,
             CareLog careLog,
@@ -112,8 +112,7 @@ public class CareController {
 
         final String today = ChuoiUtil.today();
 
-        // Nhật ký ngày quá khứ chỉ được lưu,
-        // không làm thay đổi chuỗi chăm sóc
+      
         if (!today.equals(careLog.getCareDate())) {
 
             careLogRepository.insert(
@@ -126,7 +125,7 @@ public class CareController {
             return;
         }
 
-        // Nhật ký hôm nay: cập nhật ngày chăm sóc
+        
         myPlantRepository.findById(
                 userId,
                 careLog.getMyPlantId(),
@@ -142,7 +141,7 @@ public class CareController {
                     List<String> careDays =
                             new ArrayList<>(plant.getCareDays());
 
-                    // Một ngày chỉ được tính một lần
+                   
                     if (!careDays.contains(today)) {
                         careDays.add(today);
                     }
@@ -154,14 +153,13 @@ public class CareController {
                             userId,
                             oldRecord -> {
 
-                                // Chỉ cập nhật kỷ lục nếu chuỗi mới lớn hơn
+                                
                                 Integer newRecord =
                                         newStreak > oldRecord
                                                 ? newStreak
                                                 : null;
 
-                                // Lưu nhật ký, ngày chăm và kỷ lục
-                                // trong cùng một batch
+                                
                                 careLogRepository.insertWithCare(
                                         userId,
                                         careLog,
@@ -180,8 +178,7 @@ public class CareController {
         );
     }
 
-    // Lấy danh sách nhật ký chăm sóc của cây
-    // Nhật ký mới nhất hiển thị trước
+   
     public void getCareLogs(
             String userId,
             String myPlantId,
@@ -249,9 +246,6 @@ public class CareController {
                 failureListener
         );
     }
-
-    // Xóa một nhật ký chăm sóc
-    // Không làm thay đổi ngày chăm và chuỗi chăm sóc
     public void deleteCareLog(
             String userId,
             String myPlantId,
