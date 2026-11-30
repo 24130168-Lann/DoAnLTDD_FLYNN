@@ -18,14 +18,14 @@ public class PlantHistoryRepository {
         db = FirebaseFirestore.getInstance();
     }
 
-    // Lấy collection lịch sử cây của người dùng
+   
     private CollectionReference getHistoryCollection(String userId) {
         return db.collection("nguoi_dung")
                 .document(userId)
                 .collection("lich_su_cay");
     }
 
-    // Lưu lịch sử cây
+
     public void insert(PlantHistory history,
                        OnSuccessListener<Void> successListener,
                        OnFailureListener failureListener) {
@@ -44,7 +44,7 @@ public class PlantHistoryRepository {
                 .addOnFailureListener(failureListener);
     }
 
-    // Lấy danh sách lịch sử cây của người dùng
+
     public void getByUserId(String userId,
                             OnSuccessListener<List<PlantHistory>> successListener,
                             OnFailureListener failureListener) {
