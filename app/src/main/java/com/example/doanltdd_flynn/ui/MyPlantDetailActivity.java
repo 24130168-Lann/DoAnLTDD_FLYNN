@@ -1,5 +1,6 @@
 package com.example.doanltdd_flynn.ui;
 
+import android.content.Context;
 import android.content.Intent;
 import android.content.res.ColorStateList;
 import android.graphics.Color;
@@ -8,7 +9,6 @@ import android.os.Bundle;
 import android.view.Gravity;
 import android.view.View;
 import android.view.inputmethod.InputMethodManager;
-import android.content.Context;
 import android.widget.EditText;
 import android.widget.GridLayout;
 import android.widget.LinearLayout;
@@ -29,7 +29,6 @@ import com.example.doanltdd_flynn.model.StreakState;
 import com.example.doanltdd_flynn.repository.LocalTestStore;
 import com.example.doanltdd_flynn.utils.ChuoiUtil;
 import com.example.doanltdd_flynn.utils.UiUtil;
-
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
@@ -69,7 +68,6 @@ public class MyPlantDetailActivity extends AppCompatActivity {
     private TextView tvInfoStatus;
     private TextView tvInfoNote;
 
-    // Ô nhập và nút lưu tên thân mật
     private EditText edtNickname;
     private MaterialButton btnSaveNickname;
 
@@ -92,11 +90,16 @@ public class MyPlantDetailActivity extends AppCompatActivity {
 
     private List<CareLog> allLogs = new ArrayList<>();
 
-    private static final int GREEN = Color.rgb(67, 135, 90);
-    private static final int GREEN_DARK = Color.rgb(39, 103, 62);
-    private static final int GREEN_LIGHT = Color.rgb(226, 242, 230);
-    private static final int BLACK = Color.rgb(40, 40, 40);
-    private static final int GREY = Color.rgb(185, 185, 185);
+    private static final int GREEN = Color.parseColor("#2F6B4F");
+    private static final int GREEN_DARK = Color.parseColor("#1F5239");
+    private static final int GREEN_LIGHT = Color.parseColor("#DCE7E0");
+    private static final int BLACK = Color.parseColor("#1F241F");
+    private static final int GREY = Color.parseColor("#8E928E");
+    private static final int MISSED_BG = Color.parseColor("#FCE8E6");
+    private static final int NEUTRAL_BG = Color.parseColor("#FAF9F5");
+    private static final int STROKE_LIGHT = Color.parseColor("#E2DFD5");
+    private static final int BLUE_DOT = Color.parseColor("#3B82C4");
+    private static final int YELLOW_DOT = Color.parseColor("#E0A63A");
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -137,7 +140,7 @@ public class MyPlantDetailActivity extends AppCompatActivity {
         renderSelectedDateLogs();
     }
 
-   
+
 
     private void bindViews() {
 
@@ -182,7 +185,7 @@ public class MyPlantDetailActivity extends AppCompatActivity {
         btnSaveNickname = findViewById(R.id.btnSaveNickname);
     }
 
-   
+
 
     private void setupToolbar() {
 
@@ -201,7 +204,7 @@ public class MyPlantDetailActivity extends AppCompatActivity {
         });
     }
 
-   
+
 
     private void setupNicknameEditor() {
 
@@ -216,17 +219,14 @@ public class MyPlantDetailActivity extends AppCompatActivity {
 
         String nickname = edtNickname.getText().toString().trim();
 
-        // Cập nhật trực tiếp đối tượng cây đang được LocalTestStore lưu.
         currentPlant.setNickname(nickname);
 
-        // Cập nhật ngay phần thông tin cây.
         if (nickname.isEmpty()) {
             tvInfoNickname.setText("Chưa đặt tên");
         } else {
             tvInfoNickname.setText(nickname);
         }
 
-        // Ẩn bàn phím sau khi lưu.
         InputMethodManager imm = (InputMethodManager)
                 getSystemService(Context.INPUT_METHOD_SERVICE);
 
@@ -248,7 +248,6 @@ public class MyPlantDetailActivity extends AppCompatActivity {
         ).show();
     }
 
-   
 
     private void setupRecyclerView() {
 
@@ -316,7 +315,7 @@ public class MyPlantDetailActivity extends AppCompatActivity {
         rvLogs.setAdapter(adapter);
     }
 
-  
+
 
     private void setupCalendarButtons() {
 
@@ -338,7 +337,7 @@ public class MyPlantDetailActivity extends AppCompatActivity {
         });
     }
 
-   
+
 
     private void setupTabs() {
 
@@ -357,14 +356,14 @@ public class MyPlantDetailActivity extends AppCompatActivity {
         btnTabJournal.setBackgroundTintList(
                 ColorStateList.valueOf(GREEN)
         );
-
         btnTabJournal.setTextColor(Color.WHITE);
+        btnTabJournal.setStrokeColor(ColorStateList.valueOf(GREEN));
 
         btnTabInfo.setBackgroundTintList(
-                ColorStateList.valueOf(Color.TRANSPARENT)
+                ColorStateList.valueOf(Color.WHITE)
         );
-
-        btnTabInfo.setTextColor(GREEN);
+        btnTabInfo.setTextColor(BLACK);
+        btnTabInfo.setStrokeColor(ColorStateList.valueOf(STROKE_LIGHT));
     }
 
     private void showInfoTab() {
@@ -375,17 +374,17 @@ public class MyPlantDetailActivity extends AppCompatActivity {
         btnTabInfo.setBackgroundTintList(
                 ColorStateList.valueOf(GREEN)
         );
-
         btnTabInfo.setTextColor(Color.WHITE);
+        btnTabInfo.setStrokeColor(ColorStateList.valueOf(GREEN));
 
         btnTabJournal.setBackgroundTintList(
-                ColorStateList.valueOf(Color.TRANSPARENT)
+                ColorStateList.valueOf(Color.WHITE)
         );
-
-        btnTabJournal.setTextColor(GREEN);
+        btnTabJournal.setTextColor(BLACK);
+        btnTabJournal.setStrokeColor(ColorStateList.valueOf(STROKE_LIGHT));
     }
 
-   
+
 
     private void setupAddLogButton() {
 
@@ -421,7 +420,7 @@ public class MyPlantDetailActivity extends AppCompatActivity {
         });
     }
 
-  
+
 
     @Override
     protected void onResume() {
@@ -470,19 +469,18 @@ public class MyPlantDetailActivity extends AppCompatActivity {
         renderSelectedDateLogs();
     }
 
-   
+
 
     private void renderPlant(MyPlant p) {
 
-        toolbar.setTitle(p.getPlantName());
+        toolbar.setTitle("Cây của tôi");
 
         tvName.setText(p.getPlantName());
 
         tvPlantingDate.setText(
-                "Bắt đầu trồng: " + ChuoiUtil.display(p.getPlantingDate())
+                "Trồng ngày " + ChuoiUtil.display(p.getPlantingDate())
         );
 
-        // Hiển thị tên thân mật đã lưu trong ô nhập.
         String nickname = p.getNickname();
 
         if (nickname == null) {
@@ -515,7 +513,7 @@ public class MyPlantDetailActivity extends AppCompatActivity {
                 break;
 
             default:
-                color = R.color.flynn_grey;
+                color = R.color.flynn_text_secondary;
                 break;
         }
 
@@ -550,7 +548,6 @@ public class MyPlantDetailActivity extends AppCompatActivity {
             tvNote.setText("Ghi chú: " + note);
         }
 
-        // Tab thông tin cây
 
         tvInfoPlantName.setText(
                 p.getPlantName() == null
@@ -572,8 +569,8 @@ public class MyPlantDetailActivity extends AppCompatActivity {
 
         if (status == null || status.trim().isEmpty()) {
             tvInfoStatus.setText("Chưa có thông tin");
-        } else if ("DANG_TRONG".equals(status)) {
-            tvInfoStatus.setText("Đang trồng");
+        } else if ("DANG_TRONG".equals(status) || "DANG_PHAT_TRIEN".equals(status)) {
+            tvInfoStatus.setText("Đang phát triển");
         } else {
             tvInfoStatus.setText(status);
         }
@@ -585,7 +582,7 @@ public class MyPlantDetailActivity extends AppCompatActivity {
         );
     }
 
-   
+
 
     private void renderCalendar() {
 
@@ -603,12 +600,10 @@ public class MyPlantDetailActivity extends AppCompatActivity {
         btnNextMonth.setEnabled(displayedMonth.isBefore(currentMonth));
 
         btnNextMonth.setAlpha(
-                displayedMonth.isBefore(currentMonth) ? 1f : 0.4f
+                displayedMonth.isBefore(currentMonth) ? 1f : 0.35f
         );
 
         int daysInMonth = displayedMonth.lengthOfMonth();
-
-        // Thứ 2 = 0, thứ 3 = 1, ..., chủ nhật = 6
 
         int firstDayOffset = displayedMonth.atDay(1)
                 .getDayOfWeek()
@@ -626,7 +621,7 @@ public class MyPlantDetailActivity extends AppCompatActivity {
                         new GridLayout.LayoutParams();
 
                 emptyParams.width = 0;
-                emptyParams.height = dpToPx(52);
+                emptyParams.height = dpToPx(50);
 
                 emptyParams.columnSpec =
                         GridLayout.spec(i % 7, 1f);
@@ -645,17 +640,26 @@ public class MyPlantDetailActivity extends AppCompatActivity {
         }
     }
 
-  
+
 
     private void addCalendarDay(LocalDate date, int position) {
 
+        LocalDate today = ChuoiUtil.todayDate();
+
         boolean isSelected = date.equals(selectedDate);
+        boolean isToday = date.equals(today);
+        boolean isFuture = date.isAfter(today);
 
-        boolean isToday = date.equals(ChuoiUtil.todayDate());
+        List<CareLog> logsOnDate = getLogsOnDate(date);
+        boolean hasLog = !logsOnDate.isEmpty();
 
-        boolean isFuture = date.isAfter(ChuoiUtil.todayDate());
-
-        boolean hasLog = hasLogOnDate(date);
+        boolean isMissed = false;
+        if (!hasLog && date.isBefore(today) && currentPlant != null) {
+            LocalDate plantStart = ChuoiUtil.toDate(currentPlant.getPlantingDate());
+            if (plantStart != null && !date.isBefore(plantStart)) {
+                isMissed = true;
+            }
+        }
 
         LinearLayout dayLayout = new LinearLayout(this);
 
@@ -666,7 +670,7 @@ public class MyPlantDetailActivity extends AppCompatActivity {
                 new GridLayout.LayoutParams();
 
         params.width = 0;
-        params.height = dpToPx(52);
+        params.height = dpToPx(50);
 
         params.columnSpec =
                 GridLayout.spec(position % 7, 1f);
@@ -681,25 +685,19 @@ public class MyPlantDetailActivity extends AppCompatActivity {
                 dpToPx(2)
         );
 
-        // Tạo nền riêng cho từng ngày
-
         dayLayout.setBackground(
-                createDayBackground(isSelected, hasLog, isToday)
+                createDayBackground(isSelected, hasLog, isToday, isMissed)
         );
-
-        // Số ngày
 
         TextView tvDay = new TextView(this);
 
         tvDay.setText(String.valueOf(date.getDayOfMonth()));
-
         tvDay.setGravity(Gravity.CENTER);
-
-        tvDay.setTextSize(14);
+        tvDay.setTextSize(13);
 
         if (isSelected) {
 
-            tvDay.setTextColor(Color.WHITE);
+            tvDay.setTextColor(GREEN_DARK);
             tvDay.setTypeface(null, android.graphics.Typeface.BOLD);
 
         } else if (isFuture) {
@@ -723,37 +721,57 @@ public class MyPlantDetailActivity extends AppCompatActivity {
 
         LinearLayout.LayoutParams dayParams =
                 new LinearLayout.LayoutParams(
-                        dpToPx(34),
-                        dpToPx(32)
+                        LinearLayout.LayoutParams.MATCH_PARENT,
+                        dpToPx(24)
                 );
 
         dayLayout.addView(tvDay, dayParams);
 
-        // Dấu chấm cho ngày có nhật ký
+        LinearLayout dotsRow = new LinearLayout(this);
+        dotsRow.setOrientation(LinearLayout.HORIZONTAL);
+        dotsRow.setGravity(Gravity.CENTER);
 
-        TextView tvDot = new TextView(this);
+        LinearLayout.LayoutParams dotsRowParams =
+                new LinearLayout.LayoutParams(
+                        LinearLayout.LayoutParams.MATCH_PARENT,
+                        dpToPx(10)
+                );
+        dotsRowParams.topMargin = dpToPx(2);
 
-        tvDot.setText(hasLog ? "●" : "");
+        if (hasLog) {
+            boolean hasWatering = false;
+            boolean hasFertilizing = false;
+            boolean hasOtherOrNote = false;
 
-        tvDot.setTextSize(8);
+            for (CareLog log : logsOnDate) {
+                if (log.getCareTypes() != null) {
+                    for (CareType type : log.getCareTypes()) {
+                        if (type == CareType.WATERING) {
+                            hasWatering = true;
+                        } else if (type == CareType.FERTILIZING) {
+                            hasFertilizing = true;
+                        } else {
+                            hasOtherOrNote = true;
+                        }
+                    }
+                }
+                if (log.getNote() != null && !log.getNote().trim().isEmpty()) {
+                    hasOtherOrNote = true;
+                }
+            }
 
-        tvDot.setGravity(Gravity.CENTER);
-
-        if (isSelected) {
-            tvDot.setTextColor(Color.WHITE);
-        } else {
-            tvDot.setTextColor(GREEN);
+            if (hasWatering) {
+                dotsRow.addView(createDotView(BLUE_DOT));
+            }
+            if (hasFertilizing) {
+                dotsRow.addView(createDotView(YELLOW_DOT));
+            }
+            if (hasOtherOrNote || (!hasWatering && !hasFertilizing)) {
+                dotsRow.addView(createDotView(GREEN));
+            }
         }
 
-        LinearLayout.LayoutParams dotParams =
-                new LinearLayout.LayoutParams(
-                        dpToPx(20),
-                        dpToPx(12)
-                );
-
-        dayLayout.addView(tvDot, dotParams);
-
-        // Chỉ cho phép chọn ngày hôm nay và ngày trong quá khứ
+        dayLayout.addView(dotsRow, dotsRowParams);
 
         if (!isFuture) {
 
@@ -777,82 +795,80 @@ public class MyPlantDetailActivity extends AppCompatActivity {
         layoutCalendarGrid.addView(dayLayout, params);
     }
 
-    
+    private View createDotView(int color) {
+        View dot = new View(this);
+        GradientDrawable shape = new GradientDrawable();
+        shape.setShape(GradientDrawable.OVAL);
+        shape.setColor(color);
+        dot.setBackground(shape);
+
+        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
+                dpToPx(5),
+                dpToPx(5)
+        );
+        params.setMargins(dpToPx(1), 0, dpToPx(1), 0);
+        dot.setLayoutParams(params);
+        return dot;
+    }
+
 
     private GradientDrawable createDayBackground(
             boolean isSelected,
             boolean hasLog,
-            boolean isToday
+            boolean isToday,
+            boolean isMissed
     ) {
 
         GradientDrawable background = new GradientDrawable();
 
         background.setShape(GradientDrawable.RECTANGLE);
-
-        background.setCornerRadius(dpToPx(10));
+        background.setCornerRadius(dpToPx(12));
 
         if (isSelected) {
 
-            // Ngày đang được chọn
-
-            background.setColor(GREEN);
-
-            background.setStroke(
-                    dpToPx(1),
-                    GREEN_DARK
-            );
+            background.setColor(hasLog ? GREEN_LIGHT : Color.WHITE);
+            background.setStroke(dpToPx(2), GREEN_DARK);
 
         } else if (hasLog) {
 
-            // Ngày đã có nhật ký
-
             background.setColor(GREEN_LIGHT);
 
-            background.setStroke(
-                    dpToPx(1),
-                    Color.rgb(158, 202, 168)
-            );
+        } else if (isMissed) {
+
+            background.setColor(MISSED_BG);
 
         } else if (isToday) {
 
-            // Hôm nay nhưng chưa có nhật ký
-
             background.setColor(Color.WHITE);
-
-            background.setStroke(
-                    dpToPx(2),
-                    GREEN
-            );
+            background.setStroke(dpToPx(1), STROKE_LIGHT);
 
         } else {
 
-            // Ngày chưa có nhật ký
-
-            background.setColor(Color.TRANSPARENT);
+            background.setColor(NEUTRAL_BG);
         }
 
         return background;
     }
 
-   
 
-    private boolean hasLogOnDate(LocalDate date) {
+    private List<CareLog> getLogsOnDate(LocalDate date) {
 
         String dateKey = ChuoiUtil.toKey(date);
+        List<CareLog> result = new ArrayList<>();
 
         for (CareLog log : allLogs) {
 
             if (log.getCareDate() != null
                     && log.getCareDate().equals(dateKey)) {
 
-                return true;
+                result.add(log);
             }
         }
 
-        return false;
+        return result;
     }
 
-    
+
 
     private void renderSelectedDateLogs() {
 
@@ -864,21 +880,17 @@ public class MyPlantDetailActivity extends AppCompatActivity {
                 "Nhật ký ngày " + displayDate
         );
 
-        List<CareLog> selectedLogs = new ArrayList<>();
-
-        for (CareLog log : allLogs) {
-
-            if (log.getCareDate() != null
-                    && log.getCareDate().equals(dateKey)) {
-
-                selectedLogs.add(log);
-            }
-        }
+        List<CareLog> selectedLogs = getLogsOnDate(selectedDate);
 
         adapter.submitList(selectedLogs);
 
+        View emptyCard = findViewById(R.id.tvEmptyLogsCard);
+
         if (selectedLogs.isEmpty()) {
 
+            if (emptyCard != null) {
+                emptyCard.setVisibility(View.VISIBLE);
+            }
             tvEmptyLogs.setVisibility(View.VISIBLE);
             rvLogs.setVisibility(View.GONE);
 
@@ -889,6 +901,9 @@ public class MyPlantDetailActivity extends AppCompatActivity {
 
         } else {
 
+            if (emptyCard != null) {
+                emptyCard.setVisibility(View.GONE);
+            }
             tvEmptyLogs.setVisibility(View.GONE);
             rvLogs.setVisibility(View.VISIBLE);
         }
@@ -908,11 +923,8 @@ public class MyPlantDetailActivity extends AppCompatActivity {
             btnAddLog.setEnabled(true);
             btnAddLog.setText("Ghi thêm nhật ký ngày " + displayDate);
         }
-
-        renderCalendar();
     }
 
-   
 
     private int dpToPx(int dp) {
 
@@ -921,7 +933,7 @@ public class MyPlantDetailActivity extends AppCompatActivity {
         );
     }
 
-   
+
 
     private void confirmDeleteLog(CareLog log) {
 
@@ -954,7 +966,7 @@ public class MyPlantDetailActivity extends AppCompatActivity {
                 .show();
     }
 
-   
+
 
     private void confirmDeletePlant() {
 
