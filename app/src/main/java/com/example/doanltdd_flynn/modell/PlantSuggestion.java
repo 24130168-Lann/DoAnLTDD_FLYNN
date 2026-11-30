@@ -1,5 +1,6 @@
 package com.example.doanltdd_flynn.model;
 
+
 public class PlantSuggestion {
 
     private final String plantId;
