@@ -2,24 +2,30 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
-    <!-- Xanh thương hiệu -->
-    <color name="green">#2F6B4F</color>
-    <color name="green_dark">#245D46</color>
-    <color name="green_light">#E3F0E8</color>
 
-    <!-- Cam: trạng thái "Chờ chăm sóc", lửa chuỗi, nhãn Hỏi đáp, nút thích -->
-    <color name="orange">#F57C00</color>
-    <color name="orange_light">#FFF1E0</color>
+    <!-- Bảng màu chủ đạo Flynn -->
+    <color name="flynn_green">#FF2F6B4F</color>
+    <color name="flynn_green_dark">#FF1F5239</color>
+    <color name="flynn_green_light">#FFDCE7E0</color>
+    <color name="flynn_purple">#FF7378C8</color>
+    <color name="flynn_purple_dark">#FF5B5FB0</color>
+    <color name="flynn_yellow">#FFE0A63A</color>
+    <color name="flynn_background">#FFF6F5EF</color>
 
-    <!-- Xám: trạng thái "Chưa có chuỗi", nhãn Mẹo hay -->
-    <color name="grey">#7A8580</color>
-    <color name="grey_light">#ECEEEA</color>
+    <!-- Màu bề mặt, viền và chữ -->
+    <color name="flynn_surface">#FFFFFFFF</color>
+    <color name="flynn_stroke">#FFE2DFD5</color>
+    <color name="flynn_input_stroke">#FFD9D5C9</color>
+    <color name="flynn_text">#FF1F241F</color>
+    <color name="flynn_text_secondary">#FF6B706B</color>
+    <color name="flynn_text_hint">#FF8E928E</color>
 
-    <!-- Chữ -->
-    <color name="text">#26352B</color>
-    <color name="text_secondary">#6B7A70</color>
-
-    <!-- Nền màn hình và thẻ -->
-    <color name="background">#F5F0E6</color>
-    <color name="surface">#FFFFFF</color>
+    <!-- Màu trạng thái phụ trợ -->
+    <color name="flynn_orange">#FFB86E14</color>
+    <color name="flynn_orange_light">#FFFAECD6</color>
+    <color name="flynn_blue_dot">#FF3B82C4</color>
+    <color name="flynn_grey">#FF757575</color>
+    <color name="flynn_grey_light">#FFEAE8E1</color>
+    <color name="flynn_red">#FFC62828</color>
+    <color name="flynn_red_light">#FFFCE8E6</color>
 </resources>
