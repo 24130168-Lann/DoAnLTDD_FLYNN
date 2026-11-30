@@ -36,7 +36,6 @@
                 android:textSize="14sp"
                 android:textStyle="bold" />
 
-            <!-- Hiển thị nhiều hoạt động chăm sóc -->
             <com.google.android.material.chip.ChipGroup
                 android:id="@+id/chipCareTypes"
                 android:layout_width="match_parent"
