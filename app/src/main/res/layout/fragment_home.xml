@@ -71,7 +71,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            android:text="Thứ 2, ngày 16 tháng 11 năm 2026"
+            android:text="Thứ 2, ngày 1 tháng 12 năm 2026"
             android:textColor="#99918A"
             android:textSize="12sp"/>
 
@@ -81,7 +81,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
-            android:text="Xin chào, Khóm Ú..."
+            android:text="Xin chào bé nhaaa, Khóm Ú..."
             android:textColor="#111111"
             android:textSize="27sp"
             android:textStyle="bold"
@@ -91,7 +91,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="3dp"
-            android:text="Hôm nay bạn muốn làm gì nào"
+            android:text="Hôm nay Em bé muốn làm gì nào"
             android:textColor="#222222"
             android:textSize="14sp"/>
 
@@ -130,7 +130,7 @@
                     android:id="@+id/tvStreak"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="10"
+                    android:text="0"
                     android:textColor="#98500D"
                     android:textSize="42sp"
                     android:textStyle="bold"/>
@@ -152,7 +152,7 @@
                         android:id="@+id/tvRecord"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Chuỗi dài nhất: 22 ngày"
+                        android:text="Chuỗi dài nhất: 0 ngày"
                         android:textColor="#98500D"
                         android:textSize="13sp"/>
                 </LinearLayout>
@@ -167,6 +167,7 @@
                 android:orientation="horizontal">
 
                 <TextView
+                    android:id="@+id/tvDay0"
                     android:layout_width="0dp"
                     android:layout_height="36dp"
                     android:layout_weight="1"
@@ -179,6 +180,7 @@
                     android:textSize="11sp"/>
 
                 <TextView
+                    android:id="@+id/tvDay1"
                     android:layout_width="0dp"
                     android:layout_height="36dp"
                     android:layout_weight="1"
@@ -191,6 +193,7 @@
                     android:textSize="11sp"/>
 
                 <TextView
+                    android:id="@+id/tvDay2"
                     android:layout_width="0dp"
                     android:layout_height="36dp"
                     android:layout_weight="1"
@@ -203,6 +206,7 @@
                     android:textSize="11sp"/>
 
                 <TextView
+                    android:id="@+id/tvDay3"
                     android:layout_width="0dp"
                     android:layout_height="36dp"
                     android:layout_weight="1"
@@ -215,6 +219,7 @@
                     android:textSize="11sp"/>
 
                 <TextView
+                    android:id="@+id/tvDay4"
                     android:layout_width="0dp"
                     android:layout_height="36dp"
                     android:layout_weight="1"
@@ -226,6 +231,7 @@
                     android:textSize="11sp"/>
 
                 <TextView
+                    android:id="@+id/tvDay5"
                     android:layout_width="0dp"
                     android:layout_height="36dp"
                     android:layout_weight="1"
@@ -237,6 +243,7 @@
                     android:textSize="11sp"/>
 
                 <TextView
+                    android:id="@+id/tvDay6"
                     android:layout_width="0dp"
                     android:layout_height="36dp"
                     android:layout_weight="1"
@@ -290,123 +297,36 @@
                 android:textStyle="bold"/>
         </LinearLayout>
 
-        <!-- DANH SÁCH CÂY CUỘN NGANG -->
+        <!-- DANH SÁCH CÂY CUỘN NGANG (nạp từ Firestore trong HomeFragment.hienThiDanhSachCay) -->
         <HorizontalScrollView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="14dp"
             android:scrollbars="none"
-            android:fillViewport="false"
             android:overScrollMode="never"
             android:clipToPadding="false">
 
             <LinearLayout
+                android:id="@+id/llMyPlants"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal">
-
-                <!-- CÂY CÀ CHUA -->
-                <LinearLayout
-                    android:layout_width="166dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginEnd="12dp"
-                    android:background="@drawable/bg_home_plant_card"
-                    android:elevation="4dp"
-                    android:orientation="vertical"
-                    android:padding="7dp">
-
-                    <ImageView
-                        android:id="@+id/imgTomato"
-                        android:layout_width="match_parent"
-                        android:layout_height="150dp"
-                        android:scaleType="centerCrop"
-                        android:src="@drawable/plant_tomato"
-                        android:contentDescription="Cây cà chua" />
-
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="7dp"
-                        android:paddingStart="4dp"
-                        android:text="Cà chua"
-                        android:textColor="#171717"
-                        android:textSize="17sp"
-                        android:textStyle="bold"/>
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="5dp"
-                        android:layout_marginBottom="8dp"
-                        android:orientation="horizontal">
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:background="@drawable/bg_home_chip"
-                            android:paddingHorizontal="8dp"
-                            android:paddingVertical="3dp"
-                            android:text="Ra hoa"
-                            android:textColor="#28664D"
-                            android:textSize="10sp"/>
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginStart="5dp"
-                            android:background="@drawable/bg_home_chip"
-                            android:paddingHorizontal="7dp"
-                            android:paddingVertical="3dp"
-                            android:text="Đã tưới nước"
-                            android:textColor="#28664D"
-                            android:textSize="10sp"/>
-                    </LinearLayout>
-                </LinearLayout>
-
-                <!-- CÂY THỨ HAI -->
-                <LinearLayout
-                    android:layout_width="166dp"
-                    android:layout_height="wrap_content"
-                    android:background="@drawable/bg_home_plant_card"
-                    android:elevation="4dp"
-                    android:orientation="vertical"
-                    android:padding="7dp">
-
-                    <ImageView
-                        android:id="@+id/imgPlant"
-                        android:layout_width="match_parent"
-                        android:layout_height="150dp"
-                        android:scaleType="centerCrop"
-                        android:src="@drawable/plant_durian"
-                        android:contentDescription="Cây trồng trong chậu" />
-
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="7dp"
-                        android:paddingStart="4dp"
-                        android:text="Cây sầu riêng"
-                        android:textColor="#171717"
-                        android:textSize="17sp"
-                        android:textStyle="bold"/>
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="5dp"
-                        android:layout_marginBottom="8dp"
-                        android:background="@drawable/bg_home_chip"
-                        android:paddingHorizontal="8dp"
-                        android:paddingVertical="3dp"
-                        android:text="Đang phát triển"
-                        android:textColor="#28664D"
-                        android:textSize="10sp"/>
-                </LinearLayout>
-
-            </LinearLayout>
+                android:orientation="horizontal"
+                android:paddingBottom="4dp"/>
         </HorizontalScrollView>
 
-
+        <!-- TRẠNG THÁI CHƯA CÓ CÂY -->
+        <TextView
+            android:id="@+id/tvNoPlants"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:background="@drawable/bg_home_plant_card"
+            android:gravity="center"
+            android:padding="18dp"
+            android:text="Bạn chưa có cây nào.\nVào tab Cây của tôi để thêm cây đầu tiên."
+            android:textColor="#68766D"
+            android:textSize="13sp"
+            android:visibility="gone"/>
 
         <!-- KHÁM PHÁ BÁCH KHOA -->
         <LinearLayout
