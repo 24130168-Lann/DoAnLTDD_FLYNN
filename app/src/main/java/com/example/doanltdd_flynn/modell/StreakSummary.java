@@ -2,10 +2,10 @@ package com.example.doanltdd_flynn.model;
 
 
 public class StreakSummary {
-    private final int highestCurrentStreak; // chuỗi hiện tại cao nhất trong các cây
-    private final int holdingCount;         // số cây đang giữ chuỗi (chuỗi > 0)
-    private final int totalPlants;          // tổng số cây
-    private final int maxStreakRecord;      // kỷ lục chuỗi của tài khoản (lưu cố định)
+    private final int highestCurrentStreak;
+    private final int holdingCount;
+    private final int totalPlants;
+    private final int maxStreakRecord;
 
     public StreakSummary(int highestCurrentStreak, int holdingCount,
                          int totalPlants, int maxStreakRecord) {
