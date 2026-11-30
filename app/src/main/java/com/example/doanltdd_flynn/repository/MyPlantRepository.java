@@ -18,7 +18,7 @@ import java.util.List;
 
 public class MyPlantRepository {
 
-    private static final int BATCH_LIMIT = 400; // Firestore giới hạn 500 thao tác mỗi batch
+    private static final int BATCH_LIMIT = 400; 
 
     private FirebaseFirestore db;
     private CollectionReference userCollection;
@@ -51,7 +51,7 @@ public class MyPlantRepository {
                 successListener, failureListener);
     }
 
-    // Lấy danh sách cây của người dùng
+   
     public void getByUserId(String userId,
                             OnSuccessListener<List<MyPlant>> successListener,
                             OnFailureListener failureListener) {
@@ -77,7 +77,7 @@ public class MyPlantRepository {
                 .addOnFailureListener(failureListener);
     }
 
-    // Tìm một cây theo ID
+    
     public void findById(String userId, String myPlantId,
                          OnSuccessListener<MyPlant> successListener,
                          OnFailureListener failureListener) {
@@ -99,9 +99,8 @@ public class MyPlantRepository {
                 .addOnFailureListener(failureListener);
     }
 
-    // Cập nhật thông tin cây.
-    // CẢNH BÁO: set() ghi đè cả ngay_cham. Chỉ dùng để sửa tên / ghi chú với MyPlant
-    // vừa đọc xong; KHÔNG dùng để thêm ngày chăm (hãy dùng CareLogRepository.insertWithCare).
+   
+
     public void update(String userId, MyPlant myPlant,
                        OnSuccessListener<Void> successListener,
                        OnFailureListener failureListener) {
@@ -114,7 +113,7 @@ public class MyPlantRepository {
                 successListener, failureListener);
     }
 
-    // Xóa cây cá nhân (chỉ xóa tài liệu cây, giữ lại từ code của bạn)
+    
     public void delete(String userId, String myPlantId,
                        OnSuccessListener<Void> successListener,
                        OnFailureListener failureListener) {
@@ -127,13 +126,7 @@ public class MyPlantRepository {
                 successListener, failureListener);
     }
 
-    /**
-     * THÊM MỚI (A15, mục 5.4 bản v4): xóa cây trong MỘT batch gồm
-     *  - ghi thẻ kỷ niệm vào lich_su_cay
-     *  - xóa toàn bộ nhật ký con (nhat_ky)
-     *  - xóa tài liệu cây gốc
-     * Không đụng tới ky_luc_chuoi của tài khoản nên kỷ lục được giữ nguyên.
-     */
+
     public void deleteWithHistory(String userId, String myPlantId, PlantHistory history,
                                   OnSuccessListener<Void> successListener,
                                   OnFailureListener failureListener) {
@@ -155,7 +148,7 @@ public class MyPlantRepository {
                     int firstChunk = Math.min(BATCH_LIMIT, logRefs.size());
                     List<Task<Void>> commits = new ArrayList<>();
 
-                    // Batch chính: thẻ kỷ niệm + xóa cây gốc + (tối đa 400) nhật ký đầu
+                    
                     WriteBatch main = db.batch();
                     main.set(historyRef, history);
                     main.delete(plantRef);
@@ -164,7 +157,7 @@ public class MyPlantRepository {
                     }
                     commits.add(main.commit());
 
-                    // Nhật ký còn lại (rất hiếm) xóa thêm theo từng nhóm
+                    
                     for (int i = firstChunk; i < logRefs.size(); i += BATCH_LIMIT) {
                         WriteBatch extra = db.batch();
                         int end = Math.min(i + BATCH_LIMIT, logRefs.size());
