@@ -82,7 +82,7 @@ public class AddCareLogActivity extends AppCompatActivity {
         plantId = getIntent().getStringExtra(EXTRA_PLANT_ID);
         logId = getIntent().getStringExtra(EXTRA_LOG_ID);
 
-        // Nhật ký mới nhận ngày được chọn từ lịch.
+       
         if (logId == null) {
             LocalDate selectedDate = ChuoiUtil.toDate(
                     getIntent().getStringExtra(EXTRA_SELECTED_DATE)
@@ -93,7 +93,7 @@ public class AddCareLogActivity extends AppCompatActivity {
             }
         }
 
-        // Kiểm tra cây trong bộ nhớ cục bộ.
+       
         if (plantId == null || LocalTestStore.getPlant(plantId) == null) {
             Toast.makeText(
                     this,
@@ -124,14 +124,14 @@ public class AddCareLogActivity extends AppCompatActivity {
         toolbar.setTitle(editing ? "Sửa nhật ký" : "Ghi nhật ký");
         toolbar.setNavigationOnClickListener(v -> finish());
 
-        // Không tự chọn sẵn checklist hoặc tình trạng cây.
+       
         cbWatering.setChecked(false);
         cbFertilizing.setChecked(false);
         cbPruning.setChecked(false);
         cbOther.setChecked(false);
         rgPlantCondition.clearCheck();
 
-        // Nếu đang sửa thì khôi phục dữ liệu nhật ký cũ.
+       
         if (editing) {
             loadOldLogData();
             btnSave.setText("Lưu thay đổi");
@@ -173,7 +173,7 @@ public class AddCareLogActivity extends AppCompatActivity {
         btnSave = findViewById(R.id.btnSave);
     }
 
-    // Hiển thị đúng tên cây đang được mở.
+
     private void loadPlantName() {
 
         MyPlant plant = LocalTestStore.getPlant(plantId);
@@ -192,7 +192,7 @@ public class AddCareLogActivity extends AppCompatActivity {
         }
     }
 
-    // Ngày chăm sóc chỉ hiển thị, không cho chỉnh sửa.
+   
     private void lockDateField() {
 
         etDate.setFocusable(false);
@@ -220,7 +220,7 @@ public class AddCareLogActivity extends AppCompatActivity {
         );
     }
 
-    // Khôi phục dữ liệu cũ khi sửa nhật ký.
+  
     private void loadOldLogData() {
 
         LocalDate oldDate = ChuoiUtil.toDate(
@@ -267,7 +267,7 @@ public class AddCareLogActivity extends AppCompatActivity {
                     cbOther.setChecked(oldType == CareType.OTHER);
 
                 } catch (Exception e) {
-                    // Không chọn công việc nếu dữ liệu cũ không hợp lệ.
+                   
                 }
             }
         }
@@ -373,7 +373,7 @@ public class AddCareLogActivity extends AppCompatActivity {
         );
     }
 
-    // Tạo đối tượng nhật ký.
+ 
     private CareLog createCareLog() {
 
         String note = etNote.getText() == null
@@ -390,7 +390,7 @@ public class AddCareLogActivity extends AppCompatActivity {
         log.setPlantCondition(getSelectedCondition());
         log.setNote(note);
 
-        // Chế độ kiểm thử: lưu URI ảnh cục bộ, chưa tải lên Firebase.
+       
         List<String> allImages = new ArrayList<>(imageUrls);
 
         for (Uri uri : selectedImageUris) {
@@ -427,7 +427,7 @@ public class AddCareLogActivity extends AppCompatActivity {
         boolean hasImage = log.getImageUrls() != null
                 && !log.getImageUrls().isEmpty();
 
-        // Chỉ cần có ít nhất một trong ba nội dung là được lưu.
+    
         if (!hasChecklist && !hasNote && !hasImage) {
 
             Toast.makeText(
