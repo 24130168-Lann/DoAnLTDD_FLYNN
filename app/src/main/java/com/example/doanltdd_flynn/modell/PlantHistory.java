@@ -12,11 +12,11 @@ public class PlantHistory {
     private int longestStreak;
     private String deletedAt;
 
-    // Constructor rỗng cho Firebase Firestore
+    
     public PlantHistory() {
     }
 
-    // Constructor đầy đủ
+    
     public PlantHistory(String historyId, String userId,
                         String plantName, String imageUrl,
                         int companionDays, int longestStreak,
@@ -87,8 +87,7 @@ public class PlantHistory {
         this.deletedAt = deletedAt;
     }
 
-    // Tạo nội dung kỷ niệm khi cây bị xóa
-    // SỬA: thêm @Exclude, nếu không Firestore sẽ ghi thêm trường "memoryMessage" vào mỗi thẻ kỷ niệm.
+   
     @Exclude
     public String getMemoryMessage() {
         return "Bạn đã ở bên " + plantName
