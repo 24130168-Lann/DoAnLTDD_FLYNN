@@ -2,6 +2,7 @@ package com.example.doanltdd_flynn.ui;
 
 import android.content.Context;
 import android.content.res.ColorStateList;
+import android.net.Uri;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
@@ -13,6 +14,7 @@ import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 
+import com.bumptech.glide.Glide;
 import com.example.doanltdd_flynn.R;
 import com.example.doanltdd_flynn.controller.MyPlantController;
 import com.example.doanltdd_flynn.model.MyPlant;
@@ -26,6 +28,7 @@ import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.chip.Chip;
 import com.google.android.material.chip.ChipGroup;
+import com.google.android.material.imageview.ShapeableImageView;
 import com.google.android.material.textfield.MaterialAutoCompleteTextView;
 import com.google.android.material.textfield.TextInputEditText;
 
@@ -38,23 +41,48 @@ public class AddMyPlantActivity extends AppCompatActivity {
     private MyPlantController myPlantController;
 
     private MaterialAutoCompleteTextView actSearch;
-
-    // Ô nhập tên cây để lưu vào vườn cá nhân
     private TextInputEditText etName;
-
     private TextInputEditText etDate;
     private TextInputEditText etNote;
 
     private ChipGroup chipStage;
 
     private MaterialButton btnSave;
+    private MaterialButton btnChooseImage;
+
+    private ShapeableImageView imgSelectedPlant;
 
     private List<PlantSuggestion> suggestions = new ArrayList<>();
 
     private String selectedPlantId = null;
 
+    private Uri selectedImageUri = null;
+
     private LocalDate plantingDate = ChuoiUtil.todayDate();
 
+    // Hiển thị ảnh demo có sẵn trong drawable
+    private void chooseDemoImage() {
+
+        selectedImageUri = Uri.parse(
+                "android.resource://"
+                        + getPackageName()
+                        + "/"
+                        + R.drawable.anh_test
+        );
+
+        Glide.with(this)
+                .load(selectedImageUri)
+                .placeholder(R.drawable.ic_plant)
+                .error(R.drawable.ic_plant)
+                .centerCrop()
+                .into(imgSelectedPlant);
+
+        Toast.makeText(
+                this,
+                "Đã chọn ảnh",
+                Toast.LENGTH_SHORT
+        ).show();
+    }
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -77,7 +105,14 @@ public class AddMyPlantActivity extends AppCompatActivity {
         etNote = findViewById(R.id.etNote);
 
         chipStage = findViewById(R.id.chipStage);
+
         btnSave = findViewById(R.id.btnSave);
+
+        imgSelectedPlant = findViewById(R.id.imgSelectedPlant);
+        btnChooseImage = findViewById(R.id.btnChooseImage);
+
+        // Ban đầu chỉ hiển thị icon mặc định
+        imgSelectedPlant.setImageResource(R.drawable.ic_plant);
 
         setupStageChipsStyle();
 
@@ -107,6 +142,12 @@ public class AddMyPlantActivity extends AppCompatActivity {
                 )
         );
 
+        // Bấm nút chọn ảnh sẽ hiển thị ảnh demo
+        btnChooseImage.setOnClickListener(v -> {
+            chooseDemoImage();
+        });
+
+        // Theo dõi tên cây người dùng nhập
         etName.addTextChangedListener(new TextWatcher() {
 
             @Override
@@ -133,11 +174,14 @@ public class AddMyPlantActivity extends AppCompatActivity {
             }
         });
 
+        // Chọn cây từ danh sách Bách khoa
         actSearch.setOnItemClickListener((parent, view, position, id) -> {
 
-            String selectedName = (String) parent.getItemAtPosition(position);
+            String selectedName =
+                    (String) parent.getItemAtPosition(position);
 
-            PlantSuggestion selectedPlant = findSuggestion(selectedName);
+            PlantSuggestion selectedPlant =
+                    findSuggestion(selectedName);
 
             if (selectedPlant != null) {
 
@@ -153,10 +197,8 @@ public class AddMyPlantActivity extends AppCompatActivity {
 
         loadSuggestions();
     }
-
-
-
     private void setupStageChipsStyle() {
+
         int[][] states = new int[][]{
                 new int[]{android.R.attr.state_checked},
                 new int[]{}
@@ -177,9 +219,16 @@ public class AddMyPlantActivity extends AppCompatActivity {
                 ContextCompat.getColor(this, R.color.flynn_input_stroke)
         });
 
-        int[] chipIds = {R.id.chipSeed, R.id.chipSprout, R.id.chipGrowing};
+        int[] chipIds = {
+                R.id.chipSeed,
+                R.id.chipSprout,
+                R.id.chipGrowing
+        };
+
         for (int id : chipIds) {
+
             Chip chip = findViewById(id);
+
             if (chip != null) {
                 chip.setChipBackgroundColor(bgColors);
                 chip.setTextColor(textColors);
@@ -187,7 +236,6 @@ public class AddMyPlantActivity extends AppCompatActivity {
             }
         }
     }
-
 
     private void loadSuggestions() {
 
@@ -204,7 +252,6 @@ public class AddMyPlantActivity extends AppCompatActivity {
                     List<String> names = new ArrayList<>();
 
                     for (PlantSuggestion plant : suggestions) {
-
                         names.add(plant.getName());
                     }
 
@@ -228,9 +275,6 @@ public class AddMyPlantActivity extends AppCompatActivity {
                 }
         );
     }
-
-
-
     private PlantSuggestion findSuggestion(String name) {
 
         String key = TextUtil.normalize(name);
@@ -249,7 +293,6 @@ public class AddMyPlantActivity extends AppCompatActivity {
         return null;
     }
 
-
     private String findPlantId(String typedName) {
 
         PlantSuggestion plant = findSuggestion(typedName);
@@ -260,7 +303,6 @@ public class AddMyPlantActivity extends AppCompatActivity {
 
         return null;
     }
-
 
     private String getSelectedStage() {
 
@@ -280,7 +322,6 @@ public class AddMyPlantActivity extends AppCompatActivity {
 
         return "DANG_PHAT_TRIEN";
     }
-
 
     private void save() {
 
@@ -302,6 +343,7 @@ public class AddMyPlantActivity extends AppCompatActivity {
 
         MyPlant plant = new MyPlant();
 
+        // Giữ nguyên cơ chế kiểm thử hiện tại
         plant.setUserId(null);
 
         plant.setPlantName(name);
@@ -316,11 +358,17 @@ public class AddMyPlantActivity extends AppCompatActivity {
 
         plant.setStatus(getSelectedStage());
 
+        // Chỉ lưu ảnh khi người dùng đã bấm chọn ảnh
+        if (selectedImageUri != null) {
+            plant.setImageUrl(selectedImageUri.toString());
+        } else {
+            plant.setImageUrl(null);
+        }
+
         btnSave.setEnabled(false);
 
         try {
 
-            
             LocalTestStore.addPlant(plant);
 
             Toast.makeText(
@@ -342,9 +390,6 @@ public class AddMyPlantActivity extends AppCompatActivity {
             ).show();
         }
     }
-
-
-
     private static class SuggestionAdapter extends ArrayAdapter<String> {
 
         private final List<String> all;
@@ -388,7 +433,6 @@ public class AddMyPlantActivity extends AppCompatActivity {
 
                     List<String> resultList = new ArrayList<>();
 
-                    
                     if (!keyword.isEmpty()) {
 
                         for (String name : all) {
@@ -417,10 +461,7 @@ public class AddMyPlantActivity extends AppCompatActivity {
                     shown.clear();
 
                     if (results.values != null) {
-
-                        shown.addAll(
-                                (List<String>) results.values
-                        );
+                        shown.addAll((List<String>) results.values);
                     }
 
                     notifyDataSetChanged();
