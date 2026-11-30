@@ -1,6 +1,7 @@
 package com.example.doanltdd_flynn.ui;
 
 import android.content.Context;
+import android.content.res.ColorStateList;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
@@ -10,6 +11,7 @@ import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
 
 import com.example.doanltdd_flynn.R;
 import com.example.doanltdd_flynn.controller.MyPlantController;
@@ -22,6 +24,7 @@ import com.example.doanltdd_flynn.utils.UiUtil;
 
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.button.MaterialButton;
+import com.google.android.material.chip.Chip;
 import com.google.android.material.chip.ChipGroup;
 import com.google.android.material.textfield.MaterialAutoCompleteTextView;
 import com.google.android.material.textfield.TextInputEditText;
@@ -34,7 +37,6 @@ public class AddMyPlantActivity extends AppCompatActivity {
 
     private MyPlantController myPlantController;
 
-    // Ô tìm cây trong Bách khoa
     private MaterialAutoCompleteTextView actSearch;
 
     // Ô nhập tên cây để lưu vào vườn cá nhân
@@ -66,11 +68,9 @@ public class AddMyPlantActivity extends AppCompatActivity {
 
         myPlantController = new MyPlantController();
 
-        // Thanh tiêu đề
         MaterialToolbar toolbar = findViewById(R.id.toolbar);
         toolbar.setNavigationOnClickListener(v -> finish());
 
-        // Ánh xạ giao diện
         actSearch = findViewById(R.id.actSearch);
         etName = findViewById(R.id.actName);
         etDate = findViewById(R.id.etDate);
@@ -79,20 +79,18 @@ public class AddMyPlantActivity extends AppCompatActivity {
         chipStage = findViewById(R.id.chipStage);
         btnSave = findViewById(R.id.btnSave);
 
-        // Chỉ hiện gợi ý sau khi nhập ít nhất 1 ký tự
+        setupStageChipsStyle();
+
         actSearch.setThreshold(1);
 
-        // Mặc định chọn giai đoạn Phát triển
         chipStage.check(R.id.chipGrowing);
 
-        // Hiển thị ngày trồng mặc định
         etDate.setText(
                 ChuoiUtil.display(
                         ChuoiUtil.toKey(plantingDate)
                 )
         );
 
-        // Chọn ngày trồng
         etDate.setOnClickListener(v ->
                 UiUtil.pickDate(
                         this,
@@ -109,8 +107,6 @@ public class AddMyPlantActivity extends AppCompatActivity {
                 )
         );
 
-        // Khi người dùng tự sửa tên cây,
-        // kiểm tra xem tên đó có trùng cây trong Bách khoa không
         etName.addTextChangedListener(new TextWatcher() {
 
             @Override
@@ -137,7 +133,6 @@ public class AddMyPlantActivity extends AppCompatActivity {
             }
         });
 
-        // Chọn một cây từ danh sách tìm kiếm
         actSearch.setOnItemClickListener((parent, view, position, id) -> {
 
             String selectedName = (String) parent.getItemAtPosition(position);
@@ -146,25 +141,53 @@ public class AddMyPlantActivity extends AppCompatActivity {
 
             if (selectedPlant != null) {
 
-                // Điền tên cây vào ô thông tin cây
                 etName.setText(selectedPlant.getName());
 
-                // Gán đúng ID tài liệu Firebase
                 selectedPlantId = selectedPlant.getPlantId();
 
-                // Xóa thông báo lỗi nếu có
                 etName.setError(null);
             }
         });
 
-        // Nút lưu cây
         btnSave.setOnClickListener(v -> save());
 
-        // Tải danh sách cây từ Firebase
         loadSuggestions();
     }
 
-    
+
+
+    private void setupStageChipsStyle() {
+        int[][] states = new int[][]{
+                new int[]{android.R.attr.state_checked},
+                new int[]{}
+        };
+
+        ColorStateList bgColors = new ColorStateList(states, new int[]{
+                ContextCompat.getColor(this, R.color.flynn_green),
+                ContextCompat.getColor(this, R.color.flynn_surface)
+        });
+
+        ColorStateList textColors = new ColorStateList(states, new int[]{
+                ContextCompat.getColor(this, R.color.white),
+                ContextCompat.getColor(this, R.color.flynn_text)
+        });
+
+        ColorStateList strokeColors = new ColorStateList(states, new int[]{
+                ContextCompat.getColor(this, R.color.flynn_green),
+                ContextCompat.getColor(this, R.color.flynn_input_stroke)
+        });
+
+        int[] chipIds = {R.id.chipSeed, R.id.chipSprout, R.id.chipGrowing};
+        for (int id : chipIds) {
+            Chip chip = findViewById(id);
+            if (chip != null) {
+                chip.setChipBackgroundColor(bgColors);
+                chip.setTextColor(textColors);
+                chip.setChipStrokeColor(strokeColors);
+            }
+        }
+    }
+
 
     private void loadSuggestions() {
 
@@ -206,7 +229,7 @@ public class AddMyPlantActivity extends AppCompatActivity {
         );
     }
 
-    
+
 
     private PlantSuggestion findSuggestion(String name) {
 
@@ -226,7 +249,6 @@ public class AddMyPlantActivity extends AppCompatActivity {
         return null;
     }
 
-   
 
     private String findPlantId(String typedName) {
 
@@ -239,7 +261,6 @@ public class AddMyPlantActivity extends AppCompatActivity {
         return null;
     }
 
-  
 
     private String getSelectedStage() {
 
@@ -260,7 +281,6 @@ public class AddMyPlantActivity extends AppCompatActivity {
         return "DANG_PHAT_TRIEN";
     }
 
-   
 
     private void save() {
 
@@ -272,7 +292,6 @@ public class AddMyPlantActivity extends AppCompatActivity {
                 ? ""
                 : etNote.getText().toString();
 
-        // Kiểm tra tên cây
         if (name.isEmpty()) {
 
             etName.setError("Vui lòng nhập tên cây");
@@ -281,10 +300,8 @@ public class AddMyPlantActivity extends AppCompatActivity {
             return;
         }
 
-        // Tạo đối tượng cây
         MyPlant plant = new MyPlant();
 
-        // Giữ nguyên cơ chế kiểm thử hiện tại
         plant.setUserId(null);
 
         plant.setPlantName(name);
@@ -299,12 +316,11 @@ public class AddMyPlantActivity extends AppCompatActivity {
 
         plant.setStatus(getSelectedStage());
 
-        // Khóa nút trong lúc lưu
         btnSave.setEnabled(false);
 
         try {
 
-            // Lưu cây vào bộ nhớ cục bộ
+            
             LocalTestStore.addPlant(plant);
 
             Toast.makeText(
@@ -327,7 +343,7 @@ public class AddMyPlantActivity extends AppCompatActivity {
         }
     }
 
-   
+
 
     private static class SuggestionAdapter extends ArrayAdapter<String> {
 
@@ -372,7 +388,7 @@ public class AddMyPlantActivity extends AppCompatActivity {
 
                     List<String> resultList = new ArrayList<>();
 
-                    // Không hiển thị danh sách khi chưa nhập ký tự
+                    
                     if (!keyword.isEmpty()) {
 
                         for (String name : all) {
