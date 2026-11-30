@@ -19,13 +19,13 @@ public class MyPlant {
 
     private List<String> careDays;
 
-    // Constructor rỗng cho Firebase Firestore
+   
     public MyPlant() {
         careDays = new ArrayList<>();
         status = "DANG_TRONG";
     }
 
-    // Constructor đầy đủ
+    
     public MyPlant(String myPlantId, String userId, String plantId,
                    String plantName, String nickname,
                    String plantingDate, String imageUrl,
