@@ -1,3 +1,4 @@
+
 package com.example.doanltdd_flynn.model;
 import com.google.firebase.firestore.PropertyName;
 
@@ -10,14 +11,14 @@ public class User {
     private String createdAt;
     private String passwordHash;
 
-    // Kỷ lục chuỗi chăm sóc dài nhất của toàn tài khoản
+    
     private int maxStreakRecord;
 
-    // Constructor rỗng cho Firebase Firestore
+    
     public User() {
     }
 
-    // Constructor đầy đủ
+
     public User(String userId, String fullName, String email,
                 String avatarUrl, String createdAt,
                 String passwordHash, int maxStreakRecord) {
