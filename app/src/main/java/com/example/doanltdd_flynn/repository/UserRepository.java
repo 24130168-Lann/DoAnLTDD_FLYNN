@@ -17,7 +17,7 @@ public class UserRepository {
         db = FirebaseFirestore.getInstance();
     }
 
-    // Lấy thông tin người dùng theo ID
+    
     public void findById(String userId,
                          OnSuccessListener<User> successListener,
                          OnFailureListener failureListener) {
@@ -41,7 +41,7 @@ public class UserRepository {
                 .addOnFailureListener(failureListener);
     }
 
-    // Cập nhật thông tin người dùng
+   
     public void update(User user,
                        OnSuccessListener<Void> successListener,
                        OnFailureListener failureListener) {
@@ -53,10 +53,7 @@ public class UserRepository {
                 .addOnFailureListener(failureListener);
     }
 
-    /**
-     * THÊM MỚI: đọc kỷ lục chuỗi của tài khoản. Tài liệu chưa có hoặc chưa có trường
-     * ky_luc_chuoi thì trả về 0 (đúng "mặc định 0" ở mục 8 bản v4), không báo lỗi.
-     */
+
     public void getMaxStreakRecord(String userId,
                                    OnSuccessListener<Integer> successListener,
                                    OnFailureListener failureListener) {
