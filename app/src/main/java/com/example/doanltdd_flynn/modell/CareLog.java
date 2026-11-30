@@ -9,7 +9,7 @@ public class CareLog {
     private String careLogId;
     private String myPlantId;
 
-    // Trường cũ: giữ lại để tương thích nhật ký đã lưu trên Firestore
+   
     private CareType careType;
 
     // Danh sách công việc chăm sóc
@@ -28,13 +28,13 @@ public class CareLog {
     public static final String CONDITION_NORMAL = "Bình thường";
     public static final String CONDITION_NEEDS_CARE = "Cần chăm sóc";
 
-    // Constructor rỗng để Firestore đọc dữ liệu
+   
     public CareLog() {
         careTypes = new ArrayList<>();
         imageUrls = new ArrayList<>();
     }
 
-    // Giữ constructor cũ để không ảnh hưởng code hiện tại
+    
     public CareLog(String careLogId, String myPlantId,
                    CareType careType, String careDate, String note) {
 
@@ -69,7 +69,7 @@ public class CareLog {
         this.myPlantId = myPlantId;
     }
 
-    // Lấy công việc chăm sóc đầu tiên để tương thích code cũ
+   
     public CareType getCareType() {
         if (careTypes != null && !careTypes.isEmpty()) {
             return careTypes.get(0);
@@ -82,7 +82,7 @@ public class CareLog {
         this.careType = careType;
     }
 
-    // Hỗ trợ dữ liệu nhật ký cũ chỉ có một careType
+    
     public List<CareType> getCareTypes() {
         if (careTypes != null && !careTypes.isEmpty()) {
             return careTypes;
@@ -102,7 +102,7 @@ public class CareLog {
                 ? new ArrayList<>()
                 : new ArrayList<>(careTypes);
 
-        // Đồng bộ trường cũ với công việc đầu tiên
+        
         this.careType = this.careTypes.isEmpty()
                 ? null
                 : this.careTypes.get(0);
