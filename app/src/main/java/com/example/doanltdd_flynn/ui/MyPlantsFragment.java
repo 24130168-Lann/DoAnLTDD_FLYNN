@@ -57,7 +57,6 @@ public class MyPlantsFragment extends Fragment {
                 false
         );
 
-        // 1. Ánh xạ giao diện
         rvMyPlants = view.findViewById(R.id.rvMyPlants);
         emptyView = view.findViewById(R.id.emptyView);
         summaryCard = view.findViewById(R.id.summaryCard);
@@ -69,10 +68,8 @@ public class MyPlantsFragment extends Fragment {
 
         fabAdd = view.findViewById(R.id.fabAdd);
 
-        // 2. Khởi tạo Controller
         myPlantController = new MyPlantController();
 
-        // 3. Khởi tạo Adapter
         adapter = new MyPlantAdapter(
                 new MyPlantAdapter.Listener() {
 
@@ -110,14 +107,12 @@ public class MyPlantsFragment extends Fragment {
                 }
         );
 
-        // 4. Cấu hình RecyclerView
         rvMyPlants.setLayoutManager(
                 new LinearLayoutManager(requireContext())
         );
 
         rvMyPlants.setAdapter(adapter);
 
-        // 5. Xử lý nút thêm cây
         fabAdd.setOnClickListener(v -> {
 
             Intent intent = new Intent(
@@ -131,7 +126,6 @@ public class MyPlantsFragment extends Fragment {
         return view;
     }
 
-    // Khi quay lại màn hình, tải lại danh sách cây
     @Override
     public void onResume() {
         super.onResume();
@@ -140,17 +134,15 @@ public class MyPlantsFragment extends Fragment {
                 .getInstance()
                 .getCurrentUser();
 
-        // Chưa đăng nhập: sử dụng dữ liệu kiểm thử cục bộ.
         if (user == null) {
             loadLocalData();
             return;
         }
 
-        // Đã đăng nhập: sử dụng Firebase như luồng ban đầu.
         loadData(user.getUid());
     }
 
-  
+
 
     private void loadLocalData() {
 
@@ -173,9 +165,7 @@ public class MyPlantsFragment extends Fragment {
         render(plants, record);
     }
 
-    // =========================
-    // DỮ LIỆU FIREBASE
-    // =========================
+
 
     private void loadData(String userId) {
 
@@ -214,23 +204,19 @@ public class MyPlantsFragment extends Fragment {
 
         adapter.submitList(plants);
 
-        // Tính toán thống kê chăm sóc.
         StreakSummary summary = ChuoiUtil.summarize(
                 plants,
                 record
         );
 
-        // Hiển thị chuỗi cao nhất.
         tvHighestStreak.setText(
                 String.valueOf(summary.getHighestCurrentStreak())
         );
 
-        // Hiển thị số cây đang duy trì chuỗi.
         tvHolding.setText(
                 String.valueOf(summary.getHoldingCount())
         );
 
-        // Hiển thị kỷ lục chăm sóc.
         tvRecord.setText(
                 "Kỷ lục: "
                         + summary.getMaxStreakRecord()
@@ -240,7 +226,6 @@ public class MyPlantsFragment extends Fragment {
         summaryCard.setVisibility(View.VISIBLE);
         fabAdd.setVisibility(View.VISIBLE);
 
-        // Nếu chưa có cây.
         if (plants.isEmpty()) {
 
             rvMyPlants.setVisibility(View.GONE);
@@ -253,13 +238,12 @@ public class MyPlantsFragment extends Fragment {
 
         } else {
 
-            // Nếu đã có cây.
             emptyView.setVisibility(View.GONE);
             rvMyPlants.setVisibility(View.VISIBLE);
         }
     }
 
-    
+
 
     private void showError(Exception e) {
 
