@@ -11,10 +11,10 @@ import java.util.List;
 
 public class PlantSuggestionRepository {
 
-    // Collection Bách khoa trên Firebase
+   
     private static final String COLLECTION = "cay_bach_khoa";
 
-    // Trường chứa tên tiếng Việt của cây
+   
     private static final String FIELD_NAME = "ten_tieng_viet";
 
     private final FirebaseFirestore db;
@@ -23,7 +23,7 @@ public class PlantSuggestionRepository {
         db = FirebaseFirestore.getInstance();
     }
 
-    // Lấy toàn bộ danh sách cây từ Bách khoa Firebase
+   
     public void getSuggestions(
             OnSuccessListener<List<PlantSuggestion>> successListener,
             OnFailureListener failureListener) {
