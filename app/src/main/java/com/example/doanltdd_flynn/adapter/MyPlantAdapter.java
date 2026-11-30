@@ -1,5 +1,6 @@
 package com.example.doanltdd_flynn.adapter;
 
+import android.content.Context;
 import android.content.res.ColorStateList;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -16,10 +17,15 @@ import com.example.doanltdd_flynn.R;
 import com.example.doanltdd_flynn.model.MyPlant;
 import com.example.doanltdd_flynn.utils.ChuoiUtil;
 import com.google.android.material.button.MaterialButton;
+import com.google.android.material.card.MaterialCardView;
+import com.google.android.material.progressindicator.LinearProgressIndicator;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
+import java.util.Set;
 
 public class MyPlantAdapter
         extends RecyclerView.Adapter<MyPlantAdapter.MyPlantViewHolder> {
@@ -61,6 +67,7 @@ public class MyPlantAdapter
     public void onBindViewHolder(
             @NonNull MyPlantViewHolder holder, int position) {
 
+        Context context = holder.itemView.getContext();
         MyPlant plant = plantList.get(position);
 
         // Hiển thị ảnh cây
@@ -73,57 +80,79 @@ public class MyPlantAdapter
 
         // Tên cây
         String plantName = plant.getPlantName();
-
         if (plantName == null || plantName.trim().isEmpty()) {
             plantName = "Cây chưa có tên";
         }
-
         holder.tvName.setText(plantName);
 
-        // Trạng thái phát triển của cây
-        String plantStatus = getPlantStatusText(plant.getStatus());
-        holder.tvStatus.setText(plantStatus);
+        //  Tuổi cây
+        int companionDays = ChuoiUtil.calculateCompanionDays(plant.getPlantingDate());
+        holder.tvStreak.setText("Ngày thứ " + Math.max(companionDays, 1));
 
-        // Chuỗi chăm sóc
         List<String> careDays = plant.getCareDays();
+        int currentStreak = ChuoiUtil.calculateCurrentStreak(careDays);
+        holder.tvStreakPill.setText("Chuỗi: " + currentStreak + " ngày");
 
-        int currentStreak =
-                ChuoiUtil.calculateCurrentStreak(careDays);
+        // Trạng thái phát triển
+        String rawStatus = plant.getStatus() == null
+                ? ""
+                : plant.getStatus().trim().toUpperCase(Locale.ROOT);
 
-        holder.tvStreak.setText(currentStreak + " ngày");
+        boolean isHarvested = "DA_THU_HOACH".equals(rawStatus);
 
-        // Kiểm tra cây đã thu hoạch chưa
-        boolean isHarvested =
-                "DA_THU_HOACH".equalsIgnoreCase(
-                        plant.getStatus() == null
-                                ? ""
-                                : plant.getStatus().trim()
-                );
+        holder.tvStatus.setText(getPlantStatusText(rawStatus));
+        holder.progressPlant.setProgress(getPlantProgress(rawStatus));
+
+        if (isHarvested) {
+            holder.tvStatus.setBackgroundTintList(
+                    ColorStateList.valueOf(ContextCompat.getColor(context, R.color.flynn_orange_light))
+            );
+            holder.tvStatus.setTextColor(
+                    ContextCompat.getColor(context, R.color.flynn_orange)
+            );
+        } else {
+            holder.tvStatus.setBackgroundTintList(
+                    ColorStateList.valueOf(ContextCompat.getColor(context, R.color.flynn_green_light))
+            );
+            holder.tvStatus.setTextColor(
+                    ContextCompat.getColor(context, R.color.flynn_green_dark)
+            );
+        }
+
+        // Đổ màu 7 ô vuông
+        Set<String> careSet = new HashSet<>();
+        if (careDays != null) {
+            careSet.addAll(careDays);
+        }
+
+        LocalDate today = ChuoiUtil.todayDate();
+        int greenColor = ContextCompat.getColor(context, R.color.flynn_green);
+        int emptyColor = ContextCompat.getColor(context, R.color.flynn_grey_light);
+
+        for (int i = 0; i < holder.dayBoxes.length; i++) {
+            LocalDate date = today.minusDays(6 - i);
+            boolean cared = careSet.contains(ChuoiUtil.toKey(date));
+            holder.dayBoxes[i].setCardBackgroundColor(cared ? greenColor : emptyColor);
+        }
 
         // Kiểm tra hôm nay đã có nhật ký chăm sóc chưa
-        String stateName = String.valueOf(
-                ChuoiUtil.getStreakState(careDays)
-        );
-
+        String stateName = String.valueOf(ChuoiUtil.getStreakState(careDays));
         boolean caredToday = "CARED_TODAY".equals(stateName);
 
         // Cập nhật nút chăm sóc
         if (isHarvested) {
             holder.btnQuickCare.setText("Đã thu hoạch");
-
         } else if (caredToday) {
             holder.btnQuickCare.setText("✓ Đã chăm sóc");
-
         } else {
             holder.btnQuickCare.setText("Chăm nhanh");
         }
 
         boolean canQuickCare = !isHarvested && !caredToday;
-
         holder.btnQuickCare.setEnabled(canQuickCare);
         holder.btnQuickCare.setAlpha(canQuickCare ? 1.0f : 0.7f);
 
-        //Nhấn thẻ cây để xem chi tiết
+        // Nhấn thẻ cây để xem chi tiết
         holder.itemView.setOnClickListener(v -> {
             if (listener != null) {
                 listener.onItemClick(plant);
@@ -138,34 +167,37 @@ public class MyPlantAdapter
         });
     }
 
-    // Chuyển mã trạng thái thành nội dung hiển thị
-    private String getPlantStatusText(String status) {
-
-        if (status == null || status.trim().isEmpty()) {
-            return "Đang phát triển";
-        }
-
-        String value = status.trim().toUpperCase(Locale.ROOT);
-
+    private String getPlantStatusText(String value) {
         switch (value) {
             case "GIEO_HAT":
                 return "Gieo hạt";
-
             case "NAY_MAM":
                 return "Nảy mầm";
-
+            case "TRUONG_THANH":
+                return "Ra hoa";
+            case "DA_THU_HOACH":
+                return "Thu hoạch";
             case "DANG_TRONG":
             case "DANG_PHAT_TRIEN":
-                return "Đang phát triển";
-
-            case "TRUONG_THANH":
-                return "Trưởng thành";
-
-            case "DA_THU_HOACH":
-                return "Đã thu hoạch";
-
             default:
-                return "Đang phát triển";
+                return "Phát triển";
+        }
+    }
+
+    private int getPlantProgress(String value) {
+        switch (value) {
+            case "GIEO_HAT":
+                return 20;
+            case "NAY_MAM":
+                return 40;
+            case "TRUONG_THANH":
+                return 80;
+            case "DA_THU_HOACH":
+                return 95;
+            case "DANG_TRONG":
+            case "DANG_PHAT_TRIEN":
+            default:
+                return 60;
         }
     }
 
@@ -174,14 +206,16 @@ public class MyPlantAdapter
         return plantList.size();
     }
 
-    static class MyPlantViewHolder
-            extends RecyclerView.ViewHolder {
+    static class MyPlantViewHolder extends RecyclerView.ViewHolder {
 
         ImageView imgPlant;
         TextView tvName;
         TextView tvStatus;
         TextView tvStreak;
+        TextView tvStreakPill;
+        LinearProgressIndicator progressPlant;
         MaterialButton btnQuickCare;
+        MaterialCardView[] dayBoxes;
 
         public MyPlantViewHolder(@NonNull View itemView) {
             super(itemView);
@@ -190,7 +224,19 @@ public class MyPlantAdapter
             tvName = itemView.findViewById(R.id.tvName);
             tvStatus = itemView.findViewById(R.id.tvStatus);
             tvStreak = itemView.findViewById(R.id.tvStreak);
+            tvStreakPill = itemView.findViewById(R.id.tvStreakPill);
+            progressPlant = itemView.findViewById(R.id.progressPlant);
             btnQuickCare = itemView.findViewById(R.id.btnQuickCare);
+
+            dayBoxes = new MaterialCardView[]{
+                    itemView.findViewById(R.id.day1),
+                    itemView.findViewById(R.id.day2),
+                    itemView.findViewById(R.id.day3),
+                    itemView.findViewById(R.id.day4),
+                    itemView.findViewById(R.id.day5),
+                    itemView.findViewById(R.id.day6),
+                    itemView.findViewById(R.id.day7)
+            };
         }
     }
 }
