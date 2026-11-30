@@ -3,7 +3,6 @@ package com.example.doanltdd_flynn.utils;
 import java.text.Normalizer;
 import java.util.Locale;
 
-
 public final class TextUtil {
     private TextUtil() {
     }
